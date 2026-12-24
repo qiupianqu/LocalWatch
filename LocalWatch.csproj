@@ -1,0 +1,22 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>LocalWatch</AssemblyName>
+    <RootNamespace>LocalWatch</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <OutputPath>obj\release\</OutputPath>
+    <IntermediateOutputPath>obj\generated\</IntermediateOutputPath>
+    <Optimize>true</Optimize><DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
+    <CodePage>65001</CodePage>
+    <ApplicationManifest>watch.manifest</ApplicationManifest>
+    <ApplicationIcon>obj\watch.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System;System.Core;System.Xaml;System.Drawing;System.Windows.Forms;System.Web.Extensions;System.Xml;System.Management"/>
+    <Reference Include="WindowsBase;PresentationCore;PresentationFramework;UIAutomationClient;UIAutomationTypes"/>
+    <Page Include="Watch.xaml;TrayMenu.xaml"/>
+    <Compile Include="Watch.cs;History.cs;Session.cs;Titlebar.cs;RemoteState.cs;Displays.cs;SshMonitor.cs"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
